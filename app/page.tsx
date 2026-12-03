@@ -5,7 +5,8 @@ import ProjectsSection from "@/components/sections/projects/projects-section";
 import ProcessSection from "@/components/sections/process/process-section";
 import TeamSection from "@/components/sections/team/team-section";
 import FaqSection from "@/components/sections/faq/faq-section";
- 
+import ContactSection from "@/components/sections/contact/contact-section";
+import Footer from '../components/shared/footer'
 export default function Home() {
   return (
     <>
@@ -13,8 +14,12 @@ export default function Home() {
         eyebrow="Digital product & development team"
         title={
           <>
-            We turn ideas into{" "}
-            <span className="text-[#E8590C]">digital products.</span>
+            We turn ideas
+            <br className="hidden sm:block" /> into{" "}
+            <span className="text-[#E85D04]">
+              digital
+              <br className="hidden sm:block" /> products.
+            </span>
           </>
         }
         description="From first sketch to final launch, one team plans, designs and builds your product: UI/UX design, frontend and backend development, guided by business analysis."
@@ -28,7 +33,9 @@ export default function Home() {
       <ProjectsSection />
       <ProcessSection />
       <TeamSection />
-      <FaqSection /> 
+      <FaqSection />
+      <ContactSection />
+      <Footer/>
     </>
   );
 }

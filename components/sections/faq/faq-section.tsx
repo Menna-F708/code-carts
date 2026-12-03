@@ -1,13 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MinusIcon, PlusIcon } from "lucide-react";
-  
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
+import FaqAccordion from "@/components/shared/faq-accordion";
 import { Button } from "@/components/ui/button";
 import { contactPoints, faqs } from "./faq-data";
 
@@ -60,43 +54,13 @@ export default function FaqSection() {
               ))}
             </ul>
           </div>
-
-          {/* Right: accordion */}
-          <Accordion
-            defaultValue={["item-0"]}
-            className="flex w-full flex-col gap-4 lg:max-w-[790px]"
-          >
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={faq.question}
-                value={`item-${index}`}
-                className="group border-0 border-b-0 bg-transparent not-last:border-b-0 data-[open]:border-b-0"
-              >
-                {/* Question card */}
-                <AccordionTrigger className="flex h-[72px] w-full items-center justify-between gap-4 rounded-xl border border-[#E8E8E8] bg-white px-6 py-0 text-left text-lg font-medium leading-7 text-[#111111] hover:no-underline [&>svg]:hidden">
-                  <span className="flex-1">{faq.question}</span>
-
-                  <span className="flex size-[38px] shrink-0 items-center justify-center rounded-lg border border-[#E8E8E8] bg-white">
-                    <PlusIcon
-                      className="size-[21px] text-[#111111] group-data-[open]:hidden"
-                      strokeWidth={1.5}
-                    />
-                    <MinusIcon
-                      className="hidden size-[21px] text-[#E85D04] group-data-[open]:block"
-                      strokeWidth={1.5}
-                    />
-                  </span>
-                </AccordionTrigger>
-
-                {/* Answer */}
-                <AccordionContent className="border-0 px-6 pb-2 pt-5 text-lg font-normal leading-7 text-[#525252]">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqAccordion
+            items={faqs}
+            size="lg"
+            className="lg:max-w-[770px]"
+          />{" "}
         </div>
       </div>
     </section>
   );
-} 
+}
