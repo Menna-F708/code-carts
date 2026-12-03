@@ -16,8 +16,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { budgetRanges, projectTypes } from "./contact-data";
 
 const labelClass = "text-xs font-normal leading-4 text-[#111111]";
-const fieldClass =
-  "h-11 rounded-lg border border-[#E8E8E8] bg-white px-3 text-sm font-normal text-[#111111] shadow-none placeholder:text-[#A3A3A3] focus-visible:border-[#E85D04] focus-visible:ring-0";
+ const fieldClass =
+   "h-11 rounded-lg border border-[#E8E8E8] !bg-white px-3 text-sm font-normal text-[#111111] shadow-none placeholder:text-[#A3A3A3] focus-visible:border-[#E85D04] focus-visible:ring-0";
 
 export default function ContactForm() {
   const [loading, setLoading] = React.useState(false);
@@ -26,8 +26,7 @@ export default function ContactForm() {
     e.preventDefault();
     setLoading(true);
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    // TODO: ابعتي data للـ API بتاعك
-    console.log(data);
+     console.log(data);
     setLoading(false);
   }
 
@@ -82,9 +81,13 @@ export default function ContactForm() {
             <SelectTrigger className={`${fieldClass} w-full`}>
               <SelectValue placeholder="Select project type" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="z-[200] rounded-xl border border-[#E8E8E8] !bg-white p-1.5 shadow-xl">
               {projectTypes.map((t) => (
-                <SelectItem key={t} value={t}>
+                <SelectItem
+                  key={t}
+                  value={t}
+                  className="cursor-pointer rounded-lg px-3 py-2.5 text-sm text-[#111111] focus:bg-[#FFF1E8] focus:text-[#E85D04] data-[highlighted]:bg-[#FFF1E8] data-[highlighted]:text-[#E85D04] data-[selected]:font-medium"
+                >
                   {t}
                 </SelectItem>
               ))}
@@ -97,9 +100,13 @@ export default function ContactForm() {
             <SelectTrigger className={`${fieldClass} w-full`}>
               <SelectValue placeholder="Select a range" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="z-[200] rounded-xl border border-[#E8E8E8] !bg-white p-1.5 shadow-xl">
               {budgetRanges.map((b) => (
-                <SelectItem key={b} value={b}>
+                <SelectItem
+                  key={b}
+                  value={b}
+                  className="cursor-pointer rounded-lg px-3 py-2.5 text-sm text-[#111111] focus:bg-[#FFF1E8] focus:text-[#E85D04] data-[highlighted]:bg-[#FFF1E8] data-[highlighted]:text-[#E85D04] data-[selected]:font-medium"
+                >
                   {b}
                 </SelectItem>
               ))}
