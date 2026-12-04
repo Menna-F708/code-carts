@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { cn } from "@/lib/utils";
+
 type Crumb = { label: string; href?: string };
 
 type PageHeroProps = {
@@ -10,10 +12,11 @@ type PageHeroProps = {
   eyebrowStyle?: "dot" | "line";
   title: ReactNode;
   description: string;
-  buttonText: string;
-  buttonHref: string;
+  buttonText?: string;
+  buttonHref?: string;
   secondaryButtonText?: string;
   secondaryButtonHref?: string;
+  compact?: boolean;
 };
 
 export default function PageHero({
@@ -26,30 +29,42 @@ export default function PageHero({
   buttonHref,
   secondaryButtonText,
   secondaryButtonHref,
+  compact = false,
 }: PageHeroProps) {
   return (
-    <section className="relative isolate flex min-h-[600px] w-full items-center overflow-hidden bg-[#111111] md:min-h-[680px] lg:min-h-[750px]">
-      {/* Background */}
+    <section
+      className={cn(
+        "relative isolate flex w-full items-center overflow-hidden bg-[#111111]",
+        compact
+          ? "min-h-[480px] md:min-h-[520px] lg:min-h-[560px]"
+          : "min-h-[600px] md:min-h-[680px] lg:min-h-[750px]",
+      )}
+    >
       <Image
         src="/images/Hero Background.jpg"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-[70%_center] md:object-center"
+        className="-z-20 object-cover object-[75%_center] md:object-right"
       />
       <div
         className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/40 to-black/60 md:bg-gradient-to-r md:from-black/80 md:via-black/30 md:to-transparent"
         aria-hidden="true"
       />
 
-      {/* Content */}
-      <div className="mx-auto w-full max-w-[1440px] px-6 pb-16 pt-32 md:px-10 md:pt-36 lg:px-20 lg:pb-24 lg:pt-44">
-        <div className="max-w-[760px]">
-          {/* Breadcrumb */}
+      <div
+        className={cn(
+          "mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-20",
+          compact
+            ? "pb-12 pt-28 md:pt-32 lg:pb-16 lg:pt-40"
+            : "pb-16 pt-32 md:pt-36 lg:pb-24 lg:pt-44",
+        )}
+      >
+        <div className={compact ? "max-w-[560px]" : "max-w-[760px]"}>
           {breadcrumb && breadcrumb.length > 0 && (
-            <nav aria-label="Breadcrumb" className="mb-6 lg:mb-8">
-              <ol className="flex items-center gap-2 text-sm font-normal leading-5">
+            <nav aria-label="Breadcrumb" className="mb-5 lg:mb-6">
+              <ol className="flex items-center gap-2 text-xs font-normal leading-4 md:text-sm md:leading-5">
                 {breadcrumb.map((crumb, index) => {
                   const isLast = index === breadcrumb.length - 1;
                   return (
@@ -81,9 +96,8 @@ export default function PageHero({
             </nav>
           )}
 
-          {/* Eyebrow */}
           {eyebrow && (
-            <p className="mb-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-wider text-[#E85D04] md:mb-6 md:text-xs">
+            <p className="mb-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-wider text-[#E85D04] md:text-xs">
               {eyebrowStyle === "line" ? (
                 <span className="h-px w-6 bg-[#E85D04]" aria-hidden="true" />
               ) : (
@@ -97,31 +111,48 @@ export default function PageHero({
             </p>
           )}
 
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[64px]">
+          <h1
+            className={cn(
+              "font-bold tracking-tight text-white",
+              compact
+                ? "text-[32px] leading-[1.15] sm:text-4xl lg:text-5xl lg:leading-[1.15]"
+                : "text-4xl leading-[1.1] sm:text-5xl lg:text-[64px]",
+            )}
+          >
             {title}
           </h1>
 
-          <p className="mt-5 max-w-[560px] text-base font-normal leading-6 text-[#A3A3A3] md:mt-6 lg:text-lg lg:leading-7">
+          <p
+            className={cn(
+              "mt-5 font-normal text-[#A3A3A3] md:mt-6",
+              compact
+                ? "max-w-[460px] text-sm leading-5 lg:text-base lg:leading-6"
+                : "max-w-[560px] text-base leading-6 lg:text-lg lg:leading-7",
+            )}
+          >
             {description}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10 md:gap-4">
-            <Link
-              href={buttonHref}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#E85D04] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#cf5203]"
-            >
-              {buttonText}
-            </Link>
-
-            {secondaryButtonText && secondaryButtonHref && (
-              <Link
-                href={secondaryButtonHref}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-7 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                {secondaryButtonText}
-              </Link>
-            )}
-          </div>
+          {(buttonText || secondaryButtonText) && (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10 md:gap-4">
+              {buttonText && buttonHref && (
+                <Link
+                  href={buttonHref}
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-[#E85D04] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#cf5203]"
+                >
+                  {buttonText}
+                </Link>
+              )}
+              {secondaryButtonText && secondaryButtonHref && (
+                <Link
+                  href={secondaryButtonHref}
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  {secondaryButtonText}
+                </Link>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

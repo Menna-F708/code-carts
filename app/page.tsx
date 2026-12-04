@@ -6,7 +6,6 @@ import ProcessSection from "@/components/sections/process/process-section";
 import TeamSection from "@/components/sections/team/team-section";
 import FaqSection from "@/components/sections/faq/faq-section";
 import ContactSection from "@/components/sections/contact/contact-section";
-import Footer from '../components/shared/footer'
 export default function Home() {
   return (
     <>
@@ -35,7 +34,6 @@ export default function Home() {
       <TeamSection />
       <FaqSection />
       <ContactSection />
-      <Footer/>
-    </>
+     </>
   );
 }
