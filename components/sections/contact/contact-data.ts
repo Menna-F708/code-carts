@@ -1,39 +1,26 @@
-export const contactInfo = [
+import type { LucideIcon } from "lucide-react";
+import { MailIcon, MapPinIcon, PhoneIcon, Share2Icon } from "lucide-react";
+
+export const contactCards: {
+  label: string;
+  value: string;
+  icon: LucideIcon;
+}[] = [
+  { label: "Email", value: "[Company email]", icon: MailIcon },
+  { label: "Phone", value: "[Company phone number]", icon: PhoneIcon },
+  { label: "Location", value: "[City, Country]", icon: MapPinIcon },
   {
-    icon: "/icons/mail.png",
-    label: "Email Address",
-    value: "[Company email]",
-  },
-  {
-    icon: "/icons/WhatsApp conversation.png",
-    label: "WhatsApp",
-    value: "[WhatsApp number]",
-  },
-  {
-    icon: "/icons/map-pin.png",
-    label: "Location",
-    value: "[City, Country]",
-  },
-  {
-    icon: "/icons/clock.png",
-    label: "Working Hours",
-    value: "[Days, hours & time zone]",
+    label: "Social media",
+    value: "[Company social profile links]",
+    icon: Share2Icon,
   },
 ];
 
-export const projectTypes = [
+export const services = [
   "UI/UX Design",
   "Frontend Development",
   "Backend Development",
   "Hosting & Server Setup",
+  "Maintenance & Support",
   "Full Product",
-  "Other",
-];
-
-export const budgetRanges = [
-  "Under $1,000",
-  "$1,000 – $5,000",
-  "$5,000 – $15,000",
-  "$15,000+",
-  "Not sure yet",
 ];

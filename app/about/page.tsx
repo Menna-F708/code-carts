@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 
+import Capabilities from "@/components/sections/about-page/capabilities";
+import Collaboration from "@/components/sections/about-page/collaboration";
+import TeamGrid from "@/components/sections/about-page/team-grid";
+import Values from "@/components/sections/about-page/values";
+import WhoWeAre from "@/components/sections/about-page/who-we-are";
+import CtaBanner from "@/components/shared/banner";
 import PageHero from "@/components/shared/page-hero";
 
 export const metadata: Metadata = {
@@ -17,9 +23,7 @@ export default function AboutPage() {
         eyebrowStyle="line"
         title={
           <>
-            Building Digital
-            <br className="hidden lg:block" /> Experiences That
-            <br className="hidden lg:block" />{" "}
+            Building Digital Experiences That{" "}
             <span className="text-[#E85D04]">Make a Difference.</span>
           </>
         }
@@ -27,6 +31,20 @@ export default function AboutPage() {
         buttonText="Let's Work Together"
         buttonHref="/contact"
       />
-     </>
+      <WhoWeAre />
+      <Values />
+      <TeamGrid />
+      <Collaboration />
+      <Capabilities />
+      <CtaBanner
+        variant="dark"
+        title="Let's Build Something Great Together."
+        description="Have an idea or a challenge to solve? Let's discuss how Code Crest can help turn your vision into a digital product."
+        primaryText="Start Your Project"
+        primaryHref="/contact"
+        secondaryText="Contact Us"
+        secondaryHref="/contact"
+      />
+    </>
   );
 } 

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 import PageHero from "@/components/shared/page-hero";
-import ProjectCard from "@/components/sections/projects/project-card";
-import { projects } from "@/components/sections/projects/projects-data";
-import SectionHeader from "@/components/shared/section-header";
+ import CtaBanner from "@/components/shared/banner";
+import ProjectDiscovery from "@/components/sections/projects-page/project-discovery";
+import ProjectStory from "@/components/sections/projects-page/project-story";
 
 export const metadata: Metadata = {
   title: "Projects | Code Crest",
@@ -29,18 +29,18 @@ export default function ProjectsPage() {
         buttonText="Start a Project"
         buttonHref="/contact"
       />
-
-      <section className="w-full bg-white">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-8 md:py-16 lg:px-20 lg:py-24">
-          <SectionHeader eyebrow="Our Projects" title="Explore our projects" />
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} {...project} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProjectDiscovery />
+      <ProjectStory />
+      <CtaBanner
+        variant="light"
+        eyebrow="Let's work together"
+        title="Have an Idea for Your Next Project?"
+        description="Let's turn your vision into a digital product. Our team is ready to help you bring it to life."
+        primaryText="Start Your Project"
+        primaryHref="/contact"
+        secondaryText="Contact Us"
+        secondaryHref="/contact"
+      />{" "}
     </>
   );
 }

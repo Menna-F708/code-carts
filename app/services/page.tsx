@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 
 import PageHero from "@/components/shared/page-hero";
  import ServicesGrid from "@/components/sections/services-page/services-grid";
-import ServicesCta from "@/components/sections/services-page/services-cta";
+import CtaBanner from "@/components/shared/banner";
 import WhyChooseUs from "@/components/sections/services-page/why-choose-us";
 import HowWeWork from "@/components/sections/services-page/how-we-work";
 import Technologies from "@/components/sections/services-page/technologies";
 import CommonQuestions from "@/components/sections/services-page/common-questions";
-import Footer from '../../components/shared/footer'
-export const metadata: Metadata = {
+ export const metadata: Metadata = {
   title: "Services | Code Crest",
   description:
     "UI/UX design, frontend and backend development, hosting and ongoing support.",
@@ -42,7 +41,15 @@ export default function ServicesPage() {
       <HowWeWork />
       <Technologies />
       <CommonQuestions />
-      <ServicesCta />
-     </>
+      <CtaBanner
+        variant="dark"
+        title="Have an Idea? Let's Build It Together."
+        description="Whether you are starting from scratch or improving an existing product, our team is ready to help you take the next step."
+        primaryText="Start Your Project"
+        primaryHref="/contact"
+        secondaryText="Contact Us"
+        secondaryHref="/contact"
+      />{" "}
+    </>
   );
 }
