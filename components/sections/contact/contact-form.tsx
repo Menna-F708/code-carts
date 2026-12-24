@@ -26,8 +26,7 @@ export default function ProjectInquiryForm() {
     e.preventDefault();
     setLoading(true);
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    // TODO: ابعتي data للـ API
-    console.log(data);
+     console.log(data);
     setLoading(false);
   }
 

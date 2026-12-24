@@ -53,7 +53,7 @@ export default function RecentRequests() {
                 <td className="px-5 py-3">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                      "inline-flex h-[26px] items-center gap-1.5 rounded-md px-[9px] py-1 text-[11px] font-medium leading-4",
                       statusStyles[r.status].badge,
                     )}
                   >

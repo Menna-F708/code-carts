@@ -11,6 +11,7 @@ export type AdminProject = {
   status: PublishStatus;
   updated: string;
   thumb: string;
+  image?: string;
 };
 
 const desc =
@@ -29,7 +30,7 @@ export const adminProjects: AdminProject[] = [
     tech: "Next.js · Stripe",
     status: "Published",
     updated: "4 Nov 2026",
-    thumb: "#E8EEF9",
+    thumb: "#E3EFE9",
   },
   {
     id: "p2",
@@ -41,7 +42,7 @@ export const adminProjects: AdminProject[] = [
     tech: "React · TypeScript",
     status: "Published",
     updated: "3 Nov 2026",
-    thumb: "#E8EEF9",
+    thumb: "#E8E9F6",
   },
   {
     id: "p3",
@@ -53,7 +54,7 @@ export const adminProjects: AdminProject[] = [
     tech: "Next.js · Tailwind",
     status: "Published",
     updated: "2 Nov 2026",
-    thumb: "#F9EDE3",
+    thumb: "#F5E8E0",
   },
   {
     id: "p4",
@@ -65,7 +66,7 @@ export const adminProjects: AdminProject[] = [
     tech: "React · Node.js",
     status: "Draft",
     updated: "1 Nov 2026",
-    thumb: "#E8EEF9",
+    thumb: "#E2ECF5",
   },
   {
     id: "p5",
@@ -77,7 +78,7 @@ export const adminProjects: AdminProject[] = [
     tech: "Vue.js · Laravel",
     status: "Published",
     updated: "30 Oct 2026",
-    thumb: "#F9EDE3",
+    thumb: "#F2ECDD",
   },
   {
     id: "p6",
@@ -89,7 +90,8 @@ export const adminProjects: AdminProject[] = [
     tech: "React · Firebase",
     status: "Draft",
     updated: "28 Oct 2026",
-    thumb: "#E8EEF9",
+    thumb: "#EDE8F0",
+    image: "/images/Thumbnail preview2.png",
   },
 ];
 

@@ -92,7 +92,9 @@ export default function TeamManager() {
           <h2 className="text-2xl font-semibold leading-8 text-[#111111]">
             Team Management
           </h2>
-          <p className="mt-1 text-xs text-[#525252]">Manage your team members.</p>
+          <p className="mt-1 text-xs text-[#525252]">
+            Manage your team members.
+          </p>
         </div>
         <Button
           type="button"
@@ -105,9 +107,24 @@ export default function TeamManager() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard label="Total Members" value={total} note="All member profiles" icon={FolderIcon} />
-        <StatCard label="Active Members" value={active} note="Visible on website" icon={FolderIcon} />
-        <StatCard label="Hidden Members" value={hidden} note="Hidden from website" icon={FolderIcon} />
+        <StatCard
+          label="Total Members"
+          value={total}
+          note="All member profiles"
+          icon={FolderIcon}
+        />
+        <StatCard
+          label="Active Members"
+          value={active}
+          note="Visible on website"
+          icon={FolderIcon}
+        />
+        <StatCard
+          label="Hidden Members"
+          value={hidden}
+          note="Hidden from website"
+          icon={FolderIcon}
+        />
       </div>
 
       <p className="text-xs font-normal leading-[18px] text-[#A3A3A3]">
@@ -117,7 +134,9 @@ export default function TeamManager() {
       <section className="rounded-xl border border-[#E8E8E8] bg-white">
         <div className="flex flex-col gap-4 p-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#111111]">All members</h2>
+            <h2 className="text-sm font-semibold text-[#111111]">
+              All members
+            </h2>
             <span className="text-[10px] text-[#A3A3A3]">{total} members</span>
           </div>
 
@@ -139,23 +158,42 @@ export default function TeamManager() {
                 <SelectTrigger className={triggerClass}>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent alignItemWithTrigger={false} side="bottom" sideOffset={6} className={contentClass}>
+                <SelectContent
+                  alignItemWithTrigger={false}
+                  side="bottom"
+                  sideOffset={6}
+                  className={contentClass}
+                >
                   {roleOptions.map((o) => (
-                    <SelectItem key={o} value={o} className={itemClass}>{o}</SelectItem>
+                    <SelectItem key={o} value={o} className={itemClass}>
+                      {o}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
 
             <div className="flex flex-col gap-2 sm:w-[200px]">
-              <span className="text-sm leading-5 text-[#111111]">Visibility status</span>
-              <Select value={visibility} onValueChange={(v) => v && setVisibility(v)}>
+              <span className="text-sm leading-5 text-[#111111]">
+                Visibility status
+              </span>
+              <Select
+                value={visibility}
+                onValueChange={(v) => v && setVisibility(v)}
+              >
                 <SelectTrigger className={triggerClass}>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent alignItemWithTrigger={false} side="bottom" sideOffset={6} className={contentClass}>
+                <SelectContent
+                  alignItemWithTrigger={false}
+                  side="bottom"
+                  sideOffset={6}
+                  className={contentClass}
+                >
                   {visibilityOptions.map((o) => (
-                    <SelectItem key={o} value={o} className={itemClass}>{o}</SelectItem>
+                    <SelectItem key={o} value={o} className={itemClass}>
+                      {o}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -167,7 +205,9 @@ export default function TeamManager() {
           <table className="w-full min-w-[900px] text-left">
             <thead>
               <tr className="h-12 whitespace-nowrap border-y border-[#E8E8E8] bg-[#FAFAFA] text-xs font-normal text-[#525252]">
-                <th className="w-[110px] px-5 py-0 font-normal">Profile Photo</th>
+                <th className="w-[110px] px-5 py-0 font-normal">
+                  Profile Photo
+                </th>
                 <th className="px-3 py-0 font-normal">Full Name</th>
                 <th className="px-3 py-0 font-normal">Job Title</th>
                 <th className="px-3 py-0 font-normal">Specialization</th>
@@ -178,13 +218,18 @@ export default function TeamManager() {
             </thead>
             <tbody>
               {rows.map((m) => (
-                <tr key={m.id} className="h-[84px] border-b border-[#E8E8E8] text-xs text-[#525252]">
+                <tr
+                  key={m.id}
+                  className="h-[84px] border-b border-[#E8E8E8] text-xs text-[#525252]"
+                >
                   <td className="w-[110px] px-5 py-3">
                     <span className="flex size-10 items-center justify-center rounded-full bg-[#F5F5F5] text-[10px] font-semibold text-[#525252]">
                       {initials(m.name)}
                     </span>
                   </td>
-                  <td className="px-3 py-3 text-xs font-medium text-[#111111]">{m.name}</td>
+                  <td className="px-3 py-3 text-xs font-medium text-[#111111]">
+                    {m.name}
+                  </td>
                   <td className="px-3 py-3">{m.title}</td>
                   <td className="px-3 py-3">{m.specialization}</td>
                   <td className="px-3 py-3">
@@ -197,7 +242,7 @@ export default function TeamManager() {
                   <td className="px-3 py-3">
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                        "inline-flex h-[26px] items-center gap-1.5 rounded-md px-[9px] py-1 text-[11px] font-medium leading-4",
                         m.visibility === "Visible"
                           ? "bg-[#E8F7EE] text-[#16A34A]"
                           : "bg-[#FFF1E8] text-[#E85D04]",
@@ -206,7 +251,9 @@ export default function TeamManager() {
                       <span
                         className={cn(
                           "size-1 rounded-full",
-                          m.visibility === "Visible" ? "bg-[#16A34A]" : "bg-[#E85D04]",
+                          m.visibility === "Visible"
+                            ? "bg-[#16A34A]"
+                            : "bg-[#E85D04]",
                         )}
                       />
                       {m.visibility}
@@ -214,15 +261,30 @@ export default function TeamManager() {
                   </td>
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3 text-xs font-medium">
-                      <button type="button" onClick={() => openEdit(m)} className="text-[#E85D04] hover:underline">Edit</button>
-                      <button type="button" onClick={() => setDeleting(m)} className="text-[#DC2626] hover:underline">Delete</button>
+                      <button
+                        type="button"
+                        onClick={() => openEdit(m)}
+                        className="text-[#E85D04] hover:underline"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleting(m)}
+                        className="text-[#DC2626] hover:underline"
+                      >
+                        Delete
+                      </button>
                     </div>
                   </td>
                 </tr>
               ))}
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-5 py-10 text-center text-xs text-[#525252]">
+                  <td
+                    colSpan={7}
+                    className="px-5 py-10 text-center text-xs text-[#525252]"
+                  >
                     No members match your filters.
                   </td>
                 </tr>

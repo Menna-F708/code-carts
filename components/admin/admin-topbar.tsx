@@ -1,22 +1,45 @@
 "use client";
-import { BellIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
+
+import * as React from "react";
+import { usePathname } from "next/navigation";
+import { BellIcon, ChevronDownIcon, MenuIcon, SearchIcon } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
-import { usePathname } from "next/navigation";
-import { adminNav } from "./admin-data"; 
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import AdminNavContent from "./admin-nav-content";
+import { adminNav } from "./admin-data";
+
 export default function AdminTopbar() {
-    const pathname = usePathname();
-    const title =
-      adminNav.find((n) =>
-        n.href === "/admin"
-          ? pathname === "/admin"
-          : pathname?.startsWith(n.href),
-      )?.label ?? "Overview"; 
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = React.useState(false);
+
+  const title =
+    adminNav.find((n) =>
+      n.href === "/admin"
+        ? pathname === "/admin"
+        : pathname?.startsWith(n.href),
+    )?.label ?? "Overview";
+
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#E8E8E8] bg-white px-6 lg:h-[72px] lg:px-8">
-      <h1 className="text-base font-semibold leading-6 text-[#111111]">
-        {title}
-      </h1>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open menu"
+          className="flex size-9 items-center justify-center rounded-lg border border-[#E8E8E8] text-[#525252] hover:bg-[#FAFAFA] lg:hidden"
+        >
+          <MenuIcon className="size-4" />
+        </button>
+        <h1 className="text-base font-semibold leading-6 text-[#111111]">
+          {title}
+        </h1>
+      </div>
 
       <div className="flex items-center gap-4">
         <div className="relative hidden w-[260px] md:block">
@@ -56,6 +79,19 @@ export default function AdminTopbar() {
           <ChevronDownIcon className="hidden size-3.5 text-[#525252] sm:block" />
         </button>
       </div>
+
+      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+        <SheetContent
+          side="left"
+          className="w-[260px] gap-0 bg-white p-0 lg:hidden"
+        >
+          <SheetTitle className="sr-only">Admin navigation</SheetTitle>
+          <SheetDescription className="sr-only">
+            Navigate admin pages
+          </SheetDescription>
+          <AdminNavContent onNavigate={() => setMenuOpen(false)} />
+        </SheetContent>
+      </Sheet>
     </header>
   );
 }

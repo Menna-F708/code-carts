@@ -25,6 +25,7 @@ import {
   statusOptions,
   type AdminProject,
 } from "./projects-data";
+import Thumbnail from "./thumbnail";
 
 const triggerClass =
   "h-12 w-full rounded-lg border border-[#E8E8E8] !bg-white px-4 text-sm shadow-none focus-visible:border-[#E85D04] focus-visible:ring-0";
@@ -237,10 +238,7 @@ export default function ProjectsManager() {
                   className="h-[84px] border-b border-[#E8E8E8] text-xs text-[#525252]"
                 >
                   <td className="w-[120px] px-5 py-3">
-                    <span
-                      className="block h-12 w-16 shrink-0 rounded-md border border-[#E8E8E8]"
-                      style={{ backgroundColor: p.thumb }}
-                    />
+                    <Thumbnail color={p.thumb} image={p.image} alt={p.name} />
                   </td>
                   <td className="px-3 py-3">
                     <span className="block text-xs font-medium text-[#111111]">
@@ -255,7 +253,7 @@ export default function ProjectsManager() {
                   <td className="px-3 py-3">
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                        "inline-flex h-[26px] items-center gap-1.5 rounded-md px-[9px] py-1 text-[11px] font-medium leading-4",
                         p.status === "Published"
                           ? "bg-[#E8F7EE] text-[#16A34A]"
                           : "bg-[#FFF1E8] text-[#E85D04]",
