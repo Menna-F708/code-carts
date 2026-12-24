@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { UploadIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,21 +19,35 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
-import { UploadIcon } from "lucide-react";
-import type { AdminProject } from "./projects-data";
+import { projectCategories, type AdminProject } from "./projects-data";
 
 const labelClass = "text-[11px] font-medium text-[#111111]";
 const fieldClass =
   "h-10 rounded-md border border-[#E8E8E8] !bg-white px-3 text-xs shadow-none focus-visible:border-[#E85D04] focus-visible:ring-0";
+const areaClass =
+  "resize-none rounded-md border border-[#E8E8E8] !bg-white px-3 py-2 text-xs shadow-none focus-visible:border-[#E85D04] focus-visible:ring-0";
 const contentClass =
   "z-[200] rounded-xl border border-[#E8E8E8] !bg-white p-1.5 shadow-xl";
 const itemClass =
   "cursor-pointer rounded-lg px-3 py-2 text-xs data-[highlighted]:bg-[#FFF1E8] data-[highlighted]:text-[#E85D04]";
 
+export type ProjectFormValues = {
+  name: string;
+  description: string;
+  details: string;
+  category: string;
+  tech: string;
+  status: "Published" | "Draft";
+};
+
+export type SheetMode = "add" | "edit" | "view";
+
 type Props = {
   open: boolean;
-  project: AdminProject | null; // null = إضافة
+  mode: SheetMode;
+  project: AdminProject | null;
   onClose: () => void;
+  onSave: (values: ProjectFormValues) => void;
 };
 
 function Dropzone({ title, hint }: { title: string; hint: string }) {
@@ -46,8 +60,20 @@ function Dropzone({ title, hint }: { title: string; hint: string }) {
   );
 }
 
-export default function ProjectFormSheet({ open, project, onClose }: Props) {
-  const isEdit = !!project;
+export default function ProjectFormSheet({
+  open,
+  mode,
+  project,
+  onClose,
+  onSave,
+}: Props) {
+  const readOnly = mode === "view";
+  const title =
+    mode === "add"
+      ? "Add project"
+      : mode === "edit"
+        ? "Edit project"
+        : "Project details";
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
@@ -56,29 +82,45 @@ export default function ProjectFormSheet({ open, project, onClose }: Props) {
         className="w-full gap-0 overflow-y-auto bg-white p-0 sm:max-w-[480px]"
       >
         <form
-          key={project?.name ?? "new"}
+          key={`${mode}-${project?.id ?? "new"}`}
           onSubmit={(e) => {
             e.preventDefault();
-            // TODO: احفظي البيانات (API)
-            onClose();
+            if (readOnly) return onClose();
+            const fd = new FormData(e.currentTarget);
+            onSave({
+              name: String(fd.get("name") ?? ""),
+              description: String(fd.get("description") ?? ""),
+              details: String(fd.get("details") ?? ""),
+              category: String(fd.get("category") ?? ""),
+              tech: String(fd.get("tech") ?? "")
+                .replaceAll(",", " ·")
+                .replace(/\s+/g, " ")
+                .trim(),
+              status: (fd.get("status") as "Published" | "Draft") ?? "Draft",
+            });
           }}
           className="flex min-h-full flex-col"
         >
           <div className="border-b border-[#E8E8E8] p-6">
             <SheetTitle className="text-base font-semibold text-[#111111]">
-              {isEdit ? "Edit project" : "Add project"}
+              {title}
             </SheetTitle>
             <SheetDescription className="mt-1 text-[11px] text-[#525252]">
-              {isEdit
+              {project
                 ? `${project.name} · ${project.note}`
                 : "Create a new portfolio project."}
             </SheetDescription>
-            <p className="mt-3 text-[10px] text-[#A3A3A3]">
-              Fields marked * are required.
-            </p>
+            {!readOnly && (
+              <p className="mt-3 text-[10px] text-[#A3A3A3]">
+                Fields marked * are required.
+              </p>
+            )}
           </div>
 
-          <div className="flex flex-1 flex-col gap-5 p-6">
+          <fieldset
+            disabled={readOnly}
+            className="flex flex-1 flex-col gap-5 p-6"
+          >
             <h3 className="text-xs font-semibold text-[#111111]">
               Project overview
             </h3>
@@ -104,20 +146,19 @@ export default function ProjectFormSheet({ open, project, onClose }: Props) {
                 id="p-desc"
                 name="description"
                 required
-                defaultValue={
-                  project
-                    ? "A modern e-commerce concept with thoughtful product discovery and a streamlined checkout experience."
-                    : ""
-                }
-                className="h-[84px] resize-none rounded-md border border-[#E8E8E8] !bg-white px-3 py-2 text-xs shadow-none focus-visible:border-[#E85D04] focus-visible:ring-0"
+                defaultValue={project?.description}
+                className={`${areaClass} h-[84px]`}
               />
             </div>
 
             <div className="flex flex-col gap-2">
               <Label className={labelClass}>Project Category *</Label>
-              <Select name="category" defaultValue={project?.category}>
+              <Select
+                name="category"
+                defaultValue={project?.category ?? projectCategories[0]}
+              >
                 <SelectTrigger className={`${fieldClass} w-full`}>
-                  <SelectValue placeholder="Select category" />
+                  <SelectValue />
                 </SelectTrigger>
                 <SelectContent
                   alignItemWithTrigger={false}
@@ -125,13 +166,11 @@ export default function ProjectFormSheet({ open, project, onClose }: Props) {
                   sideOffset={6}
                   className={contentClass}
                 >
-                  {["E-commerce", "Web application", "Business website"].map(
-                    (c) => (
-                      <SelectItem key={c} value={c} className={itemClass}>
-                        {c}
-                      </SelectItem>
-                    ),
-                  )}
+                  {projectCategories.map((c) => (
+                    <SelectItem key={c} value={c} className={itemClass}>
+                      {c}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -181,7 +220,8 @@ export default function ProjectFormSheet({ open, project, onClose }: Props) {
                 id="p-details"
                 name="details"
                 required
-                className="h-[110px] resize-none rounded-md border border-[#E8E8E8] !bg-white px-3 py-2 text-xs shadow-none focus-visible:border-[#E85D04] focus-visible:ring-0"
+                defaultValue={project?.details}
+                className={`${areaClass} h-[110px]`}
               />
             </div>
 
@@ -205,11 +245,11 @@ export default function ProjectFormSheet({ open, project, onClose }: Props) {
                 </SelectContent>
               </Select>
             </div>
-          </div>
+          </fieldset>
 
           <div className="sticky bottom-0 flex items-center justify-between border-t border-[#E8E8E8] bg-white p-4">
             <span className="text-[10px] text-[#A3A3A3]">
-              Changes are not saved yet
+              {readOnly ? "Read-only view" : "Changes are not saved yet"}
             </span>
             <div className="flex items-center gap-2">
               <Button
@@ -218,14 +258,16 @@ export default function ProjectFormSheet({ open, project, onClose }: Props) {
                 onClick={onClose}
                 className="h-9 rounded-lg border-[#E8E8E8] bg-white px-4 text-xs font-medium text-[#111111]"
               >
-                Cancel
+                {readOnly ? "Close" : "Cancel"}
               </Button>
-              <Button
-                type="submit"
-                className="h-9 rounded-lg bg-[#E85D04] px-4 text-xs font-semibold text-white hover:bg-[#cf5203]"
-              >
-                Save changes
-              </Button>
+              {!readOnly && (
+                <Button
+                  type="submit"
+                  className="h-9 rounded-lg bg-[#E85D04] px-4 text-xs font-semibold text-white hover:bg-[#cf5203]"
+                >
+                  {mode === "add" ? "Add project" : "Save changes"}
+                </Button>
+              )}
             </div>
           </div>
         </form>
